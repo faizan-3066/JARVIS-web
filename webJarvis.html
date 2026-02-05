@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Jarvis Voice Assistant</title>
+    <style>
+        body {
+            background: radial-gradient(circle, #0f2027, #203a43, #2c5364);
+            color: #00ffff;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .jarvis {
+            text-align: center;
+        }
+
+        button {
+            background: #00ffff;
+            color: black;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 30px;
+        }
+
+        button:hover {
+            background: #00cccc;
+        }
+
+        p {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="jarvis">
+    <h1>🤖 JARVIS</h1>
+    <button onclick="startListening()">Start Listening</button>
+    <p id="output">Click the button and speak...</p>
+</div>
+
+<script>
+    const output = document.getElementById("output");
+
+    const SpeechRecognition =
+        window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const recognition = new SpeechRecognition();
+    recognition.lang = "en-US";
+    recognition.continuous = false;
+
+    function speak(text) {
+        const speech = new SpeechSynthesisUtterance(text);
+        speech.rate = 1;
+        speech.pitch = 1;
+        window.speechSynthesis.speak(speech);
+    }
+
+    function startListening() {
+        output.innerText = "🎧 Listening...";
+        recognition.start();
+    }
+
+    recognition.onresult = function (event) {
+        const command = event.results[0][0].transcript.toLowerCase();
+        output.innerText = "🗣 You said: " + command;
+        handleCommand(command);
+    };
+
+    function handleCommand(command) {
+
+        if (command.includes("hello")) {
+            speak("Hello Faizan");
+
+        } else if (command.includes("time")) {
+            const time = new Date().toLocaleTimeString();
+            speak("The time is " + time);
+
+        } else if (command.includes("open youtube")) {
+            speak("Opening YouTube");
+            window.open("https://youtube.com", "_blank");
+
+        } else if (command.includes("open google")) {
+            speak("Opening Google");
+            window.open("https://google.com", "_blank");
+
+        } else if (command.includes("open whatsapp")) {
+            speak("Opening WhatsApp Web");
+            window.open("https://web.whatsapp.com", "_blank");
+
+        } else {
+            speak("Sorry, I don't understand that command");
+        }
+    }
+</script>
+
+</body>
+</html>
